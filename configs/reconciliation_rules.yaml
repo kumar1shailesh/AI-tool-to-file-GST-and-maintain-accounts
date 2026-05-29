@@ -1,0 +1,26 @@
+# GSTR-2B vs purchase ledger reconciliation policy.
+
+version: 1
+
+# Statuses the engine emits for each row, with explanation.
+statuses:
+  MATCH:                  "Invoice present in both with matching values"
+  MATCH_WITH_DIFF:        "Invoice present in both, but taxable/tax values differ within tolerance"
+  VALUE_MISMATCH:         "Invoice present in both, values differ beyond tolerance — manual review"
+  MISSING_IN_2B:          "Booked in ledger but not yet in GSTR-2B (delayed supplier filing?)"
+  MISSING_IN_LEDGER:      "Present in GSTR-2B but not booked in ledger (missed entry?)"
+  DUPLICATE_IN_LEDGER:    "Same invoice number from same supplier booked twice"
+
+# What "matching invoice number" means.
+invoice_match:
+  case_insensitive: true
+  strip_whitespace: true
+  drop_chars: " /-_."
+
+# Tolerances are in INR.
+tolerances:
+  taxable_value: 1.0
+  igst: 1.0
+  cgst: 1.0
+  sgst: 1.0
+  date_days: 7

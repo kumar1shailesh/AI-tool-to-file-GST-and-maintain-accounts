@@ -1,0 +1,58 @@
+# Main configuration — picks plugins and tunes runtime behavior.
+# Every key can be overridden by env vars (see gst_ai/config.py).
+
+version: 1
+
+# ─────────────────────────────── plugin selection ───────────────────────────
+plugins:
+  llm: ollama            # ollama (default, open-source) | openai | anthropic | mock
+  extractor: csv         # csv | excel | pdf | tally
+  citation: local_corpus # local_corpus | mock
+  notification: log
+
+llm:
+  ollama:
+    base_url: http://localhost:11434
+    model: llama3.1:8b
+    temperature: 0.1
+  openai:
+    model: gpt-4o-mini
+    temperature: 0.1
+  anthropic:
+    model: claude-sonnet-4-5
+    temperature: 0.1
+
+# ─────────────────────────────── firm ───────────────────────────────────────
+firm:
+  name: "Example Pvt Ltd"
+  gstin: "29ABCDE1234F1Z5"          # placeholder, replace with real GSTIN
+  state_code: "29"                  # Karnataka
+  fy_start_month: 4                 # April
+
+# ─────────────────────────────── reconciliation tuning ──────────────────────
+reconciliation:
+  invoice_number_normalise: true    # strip whitespace, lowercase, drop punctuation
+  taxable_value_tolerance_rupees: 1.0
+  tax_amount_tolerance_rupees: 1.0
+  date_tolerance_days: 7
+
+# ─────────────────────────────── tax computation ────────────────────────────
+income_tax:
+  default_regime: new               # new | old
+  fy_label: "FY2025-26"
+
+# ─────────────────────────────── citation enforcement ───────────────────────
+qa:
+  require_citations: true           # refuse to answer when no relevant section retrieved
+  min_citation_overlap: 0.10        # at least 10% lexical overlap to count
+  max_citations: 5
+
+# ─────────────────────────────── runtime ────────────────────────────────────
+submit_to_gstn: false               # this tool only PREPARES filings, never submits
+
+audit:
+  enabled: true
+  file: ./audit_log.jsonl
+
+ledger:
+  store_path: ./ledger_store

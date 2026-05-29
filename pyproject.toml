@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gst-ai-accountant"
+version = "0.1.0"
+description = "AI accountant for CAs — bookkeeping, GST filing prep, reconciliation, tax computation, citation-enforced QA"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shailesh Yadav" }]
+keywords = ["gst", "ca", "accounting", "bookkeeping", "income-tax", "india", "reconciliation", "rag", "citations"]
+
+[project.scripts]
+gstai = "gst_ai.cli:app"
+gstai-serve = "gst_ai.api.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"

@@ -1,0 +1,41 @@
+# Chart of accounts aligned with Indian Schedule III (Companies Act 2013).
+# Each account has a code, name, normal-balance (debit/credit), and group.
+
+version: 1
+
+accounts:
+  # ────────────────────────────── ASSETS (DR) ────────────────────────────
+  - { code: "1000", name: "Cash in Hand",                  normal: debit,  group: current_assets }
+  - { code: "1010", name: "Bank — Current Account",        normal: debit,  group: current_assets }
+  - { code: "1100", name: "Trade Receivables (Debtors)",   normal: debit,  group: current_assets }
+  - { code: "1200", name: "Inventory",                      normal: debit,  group: current_assets }
+  - { code: "1300", name: "Input GST — IGST",              normal: debit,  group: gst_assets }
+  - { code: "1310", name: "Input GST — CGST",              normal: debit,  group: gst_assets }
+  - { code: "1320", name: "Input GST — SGST",              normal: debit,  group: gst_assets }
+  - { code: "1500", name: "Property, Plant & Equipment",   normal: debit,  group: fixed_assets }
+
+  # ─────────────────────────── LIABILITIES (CR) ──────────────────────────
+  - { code: "2000", name: "Trade Payables (Creditors)",    normal: credit, group: current_liabilities }
+  - { code: "2100", name: "Output GST — IGST",             normal: credit, group: gst_liabilities }
+  - { code: "2110", name: "Output GST — CGST",             normal: credit, group: gst_liabilities }
+  - { code: "2120", name: "Output GST — SGST",             normal: credit, group: gst_liabilities }
+  - { code: "2200", name: "TDS Payable",                   normal: credit, group: statutory_dues }
+  - { code: "2300", name: "Income Tax Payable",            normal: credit, group: statutory_dues }
+
+  # ───────────────────────────── EQUITY (CR) ─────────────────────────────
+  - { code: "3000", name: "Share Capital",                 normal: credit, group: equity }
+  - { code: "3100", name: "Reserves & Surplus",            normal: credit, group: equity }
+
+  # ───────────────────────────── INCOME (CR) ─────────────────────────────
+  - { code: "4000", name: "Sales — Goods",                 normal: credit, group: income }
+  - { code: "4010", name: "Sales — Services",              normal: credit, group: income }
+  - { code: "4100", name: "Other Income",                  normal: credit, group: income }
+
+  # ───────────────────────────── EXPENSES (DR) ───────────────────────────
+  - { code: "5000", name: "Purchases — Goods",             normal: debit,  group: cogs }
+  - { code: "5010", name: "Purchases — Services",          normal: debit,  group: cogs }
+  - { code: "5100", name: "Salary & Wages",                normal: debit,  group: opex }
+  - { code: "5200", name: "Rent",                          normal: debit,  group: opex }
+  - { code: "5300", name: "Utilities",                     normal: debit,  group: opex }
+  - { code: "5400", name: "Professional Fees",             normal: debit,  group: opex }
+  - { code: "5900", name: "Bank Charges",                  normal: debit,  group: opex }

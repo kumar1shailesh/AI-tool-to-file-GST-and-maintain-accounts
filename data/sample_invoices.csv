@@ -1,0 +1,10 @@
+invoice_id,invoice_number,invoice_date,party_name,party_gstin,place_of_supply_state_code,direction,item_description,hsn_sac,taxable_value,cgst,sgst,igst,cess
+S-001,INV/26/0001,2026-04-05,Customer A Pvt Ltd,29ABCDE9876C1Z3,29,sales,Software services,9983,100000,9000,9000,0,0
+S-002,INV/26/0002,2026-04-10,Maharashtra Buyer LLP,27AABCB1234L1Z5,27,sales,Goods - electronics,8528,250000,0,0,45000,0
+S-003,INV/26/0003,2026-04-12,Walk-in customer,,29,sales,Retail merch,6402,12000,1080,1080,0,0
+S-004,INV/26/0004,2026-04-20,Customer A Pvt Ltd,29ABCDE9876C1Z3,29,sales,Annual support,9983,150000,13500,13500,0,0
+P-101,INV-SUP-2210,2026-04-04,SaaS Supplier P Ltd,27ABCSA1234P1Z3,27,purchase,Cloud hosting,9983,50000,0,0,9000,0
+P-102,INV-SUP-2211,2026-04-08,Office Supplies Co,29ABCOS9876N1Z5,29,purchase,Stationery,4820,8000,720,720,0,0
+P-103,INV-SUP-2212,2026-04-15,SaaS Supplier P Ltd,27ABCSA1234P1Z3,27,purchase,Cloud hosting,9983,50000,0,0,9000,0
+P-104,INV-SUP-2213,2026-04-18,Logistics LLP,29ABCLG1234L1Z1,29,purchase,Freight inwards,9967,3500,315,315,0,0
+P-105,INV-SUP-2214,2026-04-22,Marketing Agency,29ABCMA9999M1Z9,29,purchase,Social media ads,9983,40000,3600,3600,0,0

@@ -1,0 +1,25 @@
+# Citation sources — JSONL files under data/citations/.
+# The qa engine refuses to answer when no source can be cited.
+
+version: 1
+
+sources:
+  - id: cgst_act
+    title: "CGST Act, 2017"
+    file: ./data/citations/gst_sections.jsonl
+    weight: 1.0
+
+  - id: igst_act
+    title: "IGST Act, 2017"
+    file: ./data/citations/igst_sections.jsonl
+    weight: 1.0
+
+  - id: income_tax_act
+    title: "Income-tax Act, 1961 (selected sections)"
+    file: ./data/citations/income_tax_sections.jsonl
+    weight: 1.0
+
+  - id: companies_act
+    title: "Companies Act, 2013 (selected sections)"
+    file: ./data/citations/companies_act_sections.jsonl
+    weight: 1.0

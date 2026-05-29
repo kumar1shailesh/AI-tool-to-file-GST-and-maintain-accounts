@@ -1,0 +1,43 @@
+# Rate tables — verify against the latest official notifications before use.
+
+version: 1
+
+gst_slabs: [0, 5, 12, 18, 28]
+
+# Income tax slabs (FY 2025-26 — illustrative, verify against current Finance Act).
+# Each slab is (upto_inr, rate_pct).
+income_tax:
+  new_regime:                  # default; standard deduction handled separately
+    rebate_87a_taxable_upto: 1200000     # full rebate up to this taxable income
+    standard_deduction: 75000
+    slabs:
+      - { upto: 400000,  rate: 0 }
+      - { upto: 800000,  rate: 5 }
+      - { upto: 1200000, rate: 10 }
+      - { upto: 1600000, rate: 15 }
+      - { upto: 2000000, rate: 20 }
+      - { upto: 2400000, rate: 25 }
+      - { upto: null,    rate: 30 }
+    surcharge:
+      - { upto: 5000000,  rate: 0 }
+      - { upto: 10000000, rate: 10 }
+      - { upto: 20000000, rate: 15 }
+      - { upto: 50000000, rate: 25 }
+      - { upto: null,     rate: 25 }       # new regime caps surcharge at 25%
+    health_education_cess: 4
+
+  old_regime:
+    rebate_87a_taxable_upto: 500000
+    standard_deduction: 50000
+    slabs:
+      - { upto: 250000,  rate: 0 }
+      - { upto: 500000,  rate: 5 }
+      - { upto: 1000000, rate: 20 }
+      - { upto: null,    rate: 30 }
+    surcharge:
+      - { upto: 5000000,  rate: 0 }
+      - { upto: 10000000, rate: 10 }
+      - { upto: 20000000, rate: 15 }
+      - { upto: 50000000, rate: 25 }
+      - { upto: null,     rate: 37 }
+    health_education_cess: 4

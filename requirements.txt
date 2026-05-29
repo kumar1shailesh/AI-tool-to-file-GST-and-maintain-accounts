@@ -1,0 +1,21 @@
+# API + CLI
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+typer>=0.13.0
+rich>=13.9.0
+python-multipart>=0.0.12
+
+# Config + HTTP
+pyyaml>=6.0.2
+httpx>=0.27.0
+
+# Optional providers — all lazy-imported so installation is not required:
+#   pdfplumber>=0.11           # PDF invoice extraction
+#   openpyxl>=3.1              # .xlsx invoice import
+#   rapidfuzz>=3.9             # better fuzzy match for reconciliation
+#   sentence-transformers>=3   # smarter QA retrieval (the default uses BM25-lite)
+
+# Dev / test
+pytest>=8.3.0
